@@ -1,0 +1,18 @@
+{
+  "_schema": {
+    "version": "1.0",
+    "description": "WIP=1 gate. Only one active task at a time.",
+    "rules": [
+      "Set active_task_id before starting any task.",
+      "Record verification_command before beginning work.",
+      "Record evidence after verification passes.",
+      "Set active_task_id to null only after evidence is recorded."
+    ]
+  },
+  "active_task_id": null,
+  "task_description": null,
+  "started_at": null,
+  "verification_command": null,
+  "evidence": null,
+  "notes": null
+}

@@ -1,0 +1,11 @@
+{
+  "_schema": {
+    "version": "1.0",
+    "description": "Append-only task queue. Never delete entries; use status field.",
+    "status_values": ["open", "active", "completed", "deferred", "archived"],
+    "priority_values": [1, 2, 3, 4, 5],
+    "workstream_values": ["dev", "admin", "comms", "other"],
+    "id_format": "TASK-YYYYMMDD-SOURCE-NNN"
+  },
+  "tasks": []
+}

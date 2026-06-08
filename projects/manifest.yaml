@@ -1,0 +1,36 @@
+# projects/manifest.yaml
+# Register the local repositories this workspace operates on.
+# Agents read this to know which repos are in scope and which agent handles each.
+
+projects:
+
+  my_dbt_project:
+    name: "My dbt Project"
+    path: "../repos/[YOUR_REPO_NAME]"    # relative to ai-workspace root
+    type: dbt
+    default_agent: analytics-engineer
+    context_files:
+      - projects/my-dbt-project.md
+    guardrails:
+      - "Do not place AI workspace files inside this repo directory"
+      - "Do not modify source/staging models unless explicitly instructed"
+      - "Do not duplicate metric definitions — check existing models first"
+      - "Do not hardcode business logic values — use ref tables or dbt vars"
+
+  # my_data_apps:
+  #   name: "Data Apps"
+  #   path: "../repos/[YOUR_APPS_REPO]"
+  #   type: python
+  #   default_agent: analytics-engineer
+  #   context_files: []
+  #   guardrails:
+  #     - "Each app is a standalone Poetry project"
+  #     - "main.py is the Streamlit entry point"
+
+ad_hoc_policy:
+  description: >
+    For one-off work not tied to a registered project (SQL queries, data pulls,
+    quick analyses), use the sandbox/ directory. Do not create permanent files
+    outside of registered project paths without user confirmation.
+  default_agent: analytics-engineer
+  default_directory: sandbox/

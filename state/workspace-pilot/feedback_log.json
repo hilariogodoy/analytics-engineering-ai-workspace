@@ -1,0 +1,8 @@
+{
+  "_schema": {
+    "version": "1.0",
+    "description": "Append-only EOD velocity log. Never delete entries.",
+    "entry_fields": ["date", "completed", "deferred", "open_carried_forward", "notes"]
+  },
+  "entries": []
+}

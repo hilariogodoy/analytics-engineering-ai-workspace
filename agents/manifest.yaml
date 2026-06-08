@@ -1,0 +1,114 @@
+# agents/manifest.yaml
+# Capability → standard MCP tool interface mapping.
+# Agents reference capabilities by abstract name.
+# Your runtime maps `standard_tool` values to its native tool calls.
+
+agents:
+
+  workspace-pilot:
+    description: "Chief-of-staff agent: inbox triage, task queue, digests, EOD wrap-ups"
+    knowledge:
+      - knowledge/domain.md
+      - knowledge/team.md
+      - knowledge/stack.md
+    state:
+      - state/workspace-pilot/pending_tasks.json
+      - state/workspace-pilot/session_state.md
+      - state/workspace-pilot/proposed_solutions.md
+      - state/workspace-pilot/feedback_log.json
+    commands:
+      - commands/scan.md
+      - commands/digest.md
+      - commands/feedback.md
+      - commands/solve.md
+      - commands/eod.md
+    capabilities:
+      - email.search
+      - email.read
+      - pm.query
+      - pm.comment
+      - pm.update
+      - chat.search
+      - chat.send
+      - file.read
+      - file.write
+
+  analytics-engineer:
+    description: "dbt/Snowflake engineer: build, debug, optimize models; WIP=1 gate"
+    knowledge:
+      - knowledge/domain.md
+      - knowledge/stack.md
+    state:
+      - state/analytics-engineer/active_task.json
+      - state/analytics-engineer/progress.md
+    memory:
+      - agents/analytics-engineer/memory/MEMORY.md
+    capabilities:
+      - snowflake.query
+      - dbt.build
+      - dbt.test
+      - dbt.lineage
+      - file.read
+      - file.write
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Standard Tool Interface
+#
+# Map each capability to its MCP-standard tool name.
+# Your runtime resolves these to native tool calls automatically.
+# Override `standard_tool` values if your MCP server uses different names.
+# ─────────────────────────────────────────────────────────────────────────────
+
+capabilities:
+
+  email.search:
+    description: "Search email inbox by query string, date range, labels"
+    standard_tool: mcp__email__search_emails
+
+  email.read:
+    description: "Read full email content by message ID"
+    standard_tool: mcp__email__read_email
+
+  pm.query:
+    description: "Query project management tool (Jira/Linear/etc.) for issues"
+    standard_tool: mcp__pm__search_issues
+
+  pm.comment:
+    description: "Post a comment on a project management issue"
+    standard_tool: mcp__pm__add_comment
+
+  pm.update:
+    description: "Update issue status, assignee, or fields"
+    standard_tool: mcp__pm__update_issue
+
+  chat.search:
+    description: "Search chat platform (Slack/Teams/etc.) messages"
+    standard_tool: mcp__chat__search_messages
+
+  chat.send:
+    description: "Send a message to a chat channel or user"
+    standard_tool: mcp__chat__send_message
+
+  snowflake.query:
+    description: "Execute SQL against Snowflake (read-only by default)"
+    standard_tool: mcp__snowflake__execute_query
+
+  dbt.build:
+    description: "Run dbt build/run for a model or selector"
+    standard_tool: bash  # dbt build --select <model>
+
+  dbt.test:
+    description: "Run dbt test for a model or selector"
+    standard_tool: bash  # dbt test --select <model>
+
+  dbt.lineage:
+    description: "Inspect dbt model lineage via manifest.json or catalog"
+    standard_tool: file.read  # parse target/manifest.json
+
+  file.read:
+    description: "Read a file from the local filesystem"
+    standard_tool: read_file
+
+  file.write:
+    description: "Write or append to a file on the local filesystem"
+    standard_tool: write_file
